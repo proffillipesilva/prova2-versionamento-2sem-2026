@@ -10,7 +10,6 @@ public class KafkaProducer {
     private KafkaTemplate<String, String> kafkaTemplate;
 
     public void sendMessage(String topic, String message) {
-        // Asynchronous send
         kafkaTemplate.send(topic, message);
 
     }
