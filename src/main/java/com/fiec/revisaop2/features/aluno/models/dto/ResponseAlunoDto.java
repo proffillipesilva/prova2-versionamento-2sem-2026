@@ -11,4 +11,7 @@ public class ResponseAlunoDto {
     private String name;
     private String fcmToken;
     private String imageUrl;
+
+    public ResponseAlunoDto(Integer id, String name, String email) {
+    }
 }

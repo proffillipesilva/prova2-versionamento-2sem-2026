@@ -4,7 +4,8 @@ import lombok.Data;
 
 @Data
 public class RegisterAlunoDto {
+    private String name;
     private String email;
     private String password;
-    private String name;
+    private String fcmToken;
 }

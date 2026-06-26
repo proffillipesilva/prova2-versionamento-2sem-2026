@@ -30,14 +30,18 @@ public class KafkaConsumer {
             throw new RuntimeException(e);
         }
 
-
         String fcmToken = "";
         String imageUrl = "";
-        // Pegue a mensagem (que é uma string) e divida ela em id e imageurl.
-        // Com o id você encontra o usuario no repositorio e depois
-        // o fcmToken.
 
+        String[] dados = message.split(";");
 
+        Integer id = Integer.parseInt(dados[0]);
+        imageUrl = dados[1];
+
+        var aluno = alunoRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Aluno não encontrado"));
+
+        fcmToken = aluno.getFcmToken();
 
         FirebaseMessaging msg = FirebaseMessaging.getInstance(firebaseConfig.firebaseApp());
         msg.send(Message.builder()
@@ -48,4 +52,4 @@ public class KafkaConsumer {
                         .build())
                 .build());
     }
-}
+    }
