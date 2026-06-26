@@ -5,29 +5,29 @@ import com.google.firebase.FirebaseApp;
 import com.google.firebase.FirebaseOptions;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.io.ClassPathResource;
 
-import java.io.File;
-import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 
 @Configuration
 public class FirebaseConfig {
 
+    // Nome do arquivo de credenciais dentro de src/main/resources
+    // ⚠️ Esse arquivo NÃO deve ser commitado no Git (ver .gitignore)
+    private static final String FIREBASE_CREDENTIALS_FILE = "firebase-service-account.json";
+
     @Bean
     public FirebaseApp firebaseApp() throws IOException {
-        FileInputStream serviceAccount =
-                new FileInputStream(System.getenv("HOMEPATH")
-                + File.separator
-                + "Downloads"
-                + File.separator
-                + "chave-firebase-prova.json");
+        try (InputStream serviceAccount =
+                     new ClassPathResource(FIREBASE_CREDENTIALS_FILE).getInputStream()) {
 
-        FirebaseOptions options = new FirebaseOptions.Builder()
-                .setCredentials(GoogleCredentials.fromStream(serviceAccount))
-                .build();
+            FirebaseOptions options = new FirebaseOptions.Builder()
+                    .setCredentials(GoogleCredentials.fromStream(serviceAccount))
+                    .build();
 
-        return FirebaseApp.initializeApp(options);
-
+            return FirebaseApp.initializeApp(options);
+        }
     }
 
 }

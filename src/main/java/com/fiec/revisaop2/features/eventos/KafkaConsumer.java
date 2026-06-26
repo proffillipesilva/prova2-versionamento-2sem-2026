@@ -1,6 +1,7 @@
 package com.fiec.revisaop2.features.eventos;
 
 import com.fiec.revisaop2.config.FirebaseConfig;
+import com.fiec.revisaop2.features.aluno.models.entities.Aluno;
 import com.fiec.revisaop2.features.aluno.repositories.AlunoRepository;
 
 import com.google.firebase.messaging.FirebaseMessaging;
@@ -30,16 +31,14 @@ public class KafkaConsumer {
             throw new RuntimeException(e);
         }
 
-
-        String fcmToken = "";
+        Integer userID = Integer.parseInt(message.split(",")[0]);
+        String fileName = message.split(",")[1];
+        Aluno user = alunoRepository.findById(userID).orElseThrow();
+        String fcmToken = user.getFcmToken();
         String imageUrl = "";
-        // Pegue a mensagem (que é uma string) e divida ela em id e imageurl.
-        // Com o id você encontra o usuario no repositorio e depois
-        // o fcmToken.
-
-
 
         FirebaseMessaging msg = FirebaseMessaging.getInstance(firebaseConfig.firebaseApp());
+
         msg.send(Message.builder()
                 .setToken(fcmToken)
                 .setNotification(Notification.builder()
