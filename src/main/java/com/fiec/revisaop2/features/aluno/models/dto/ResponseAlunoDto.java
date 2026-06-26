@@ -1,10 +1,14 @@
 package com.fiec.revisaop2.features.aluno.models.dto;
 
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.util.UUID;
 
 @Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class ResponseAlunoDto {
     private UUID id;
     private String email;

@@ -4,6 +4,7 @@ import com.fiec.revisaop2.features.aluno.models.dto.LoginAlunoDto;
 import com.fiec.revisaop2.features.aluno.models.dto.RegisterAlunoDto;
 import com.fiec.revisaop2.features.aluno.models.dto.ResponseAlunoDto;
 import com.fiec.revisaop2.features.aluno.services.AlunoService;
+import com.fiec.revisaop2.features.eventos.KafkaProducer;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -19,27 +20,28 @@ import java.util.UUID;
 @AllArgsConstructor
 public class AlunoServiceImpl implements AlunoService {
 
-    // Aqui seria interessante voce importar tanto o repositorio quanto
-    // o kafka producer
+
+    private final KafkaProducer kafkaProducer;
 
     @Override
     public void registraAluno(RegisterAlunoDto registerAlunoDto) {
-        // Salve isso no banco usando o repositorio
+        // Aluno aluno = Aluno.builder()...
+        // alunoRepository.save(aluno);
     }
 
     @Override
     public ResponseAlunoDto loginAluno(LoginAlunoDto loginAlunoDto) {
-        // Use aquela funcao de encontrar por email e password.
-        // Retorne o usuario encontrado
         return null;
     }
+
+    String bucket = "prova2";
 
     @Override
     public void insereImagem(MultipartFile multipartFile, String userId) {
         String fileName = UUID.randomUUID() + "_" + multipartFile.getOriginalFilename();
-        String bucket = null; // de o nome de prova2
+        String bucket = "prova2"; //
 
-        try{
+        try {
             S3Client s3Client = S3Client.builder()
                     .region(Region.US_EAST_2)
                     .credentialsProvider(DefaultCredentialsProvider.builder().build())
@@ -53,16 +55,14 @@ public class AlunoServiceImpl implements AlunoService {
                     RequestBody.fromInputStream(multipartFile.getInputStream(), multipartFile.getSize()));
 
             s3Client.close();
-        } catch (Exception e){
+            System.out.println("[AWS S3] Imagem enviada com sucesso: " + fileName);
+
+
+            kafkaProducer.sendMessage("mensagens", userId + "," + fileName);
+            System.out.println("[Kafka] Evento publicado no tópico 'mensagens'");
+
+        } catch (Exception e) {
             e.printStackTrace();
         }
-
-        // Descomente a linha abaixo uma vez que você importar o servico kafka
-        // kafkaProducer.sendMessage("mensagens", id+","+fileName);
-
-
-
     }
-
-
 }

@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: ${DB_PROJECT_NAME:revisaop2}
+
+  main:
+    allow-bean-definition-overriding: true
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: my-consumer-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+cloud:
+  aws:
+    region:
+      static: ${AWS_REGION:us-east-1}
+    credentials:
+      access-key: ${AWS_ACCESS_KEY_ID}
+      secret-key: ${AWS_SECRET_ACCESS_KEY}
+
+# Nova configuração para o Firebase
+firebase:
+  # Cole o arquivo .json que você baixou dentro da pasta src/main/resources
+  config-path: classpath:firebase-service-account.json
+  # Cole a URL do seu Realtime Database (Você encontra ela na tela do banco no Firebase)
+  database-url: https://seu-projeto-default-rtdb.firebaseio.com/

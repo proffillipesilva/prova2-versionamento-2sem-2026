@@ -24,3 +24,4 @@ public class Aluno {
     private String fcmToken;
     private String imageUrl;
 }
+
