@@ -3,7 +3,10 @@ package com.fiec.revisaop2.features.aluno.services.impl;
 import com.fiec.revisaop2.features.aluno.models.dto.LoginAlunoDto;
 import com.fiec.revisaop2.features.aluno.models.dto.RegisterAlunoDto;
 import com.fiec.revisaop2.features.aluno.models.dto.ResponseAlunoDto;
+import com.fiec.revisaop2.features.aluno.models.entities.Aluno;
+import com.fiec.revisaop2.features.aluno.repositories.AlunoRepository;
 import com.fiec.revisaop2.features.aluno.services.AlunoService;
+import com.fiec.revisaop2.features.eventos.KafkaProducer;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -22,8 +25,20 @@ public class AlunoServiceImpl implements AlunoService {
     // Aqui seria interessante voce importar tanto o repositorio quanto
     // o kafka producer
 
+    private KafkaProducer kafkaProducer;
+
+    private AlunoRepository alunoRepository;
+
     @Override
     public void registraAluno(RegisterAlunoDto registerAlunoDto) {
+        alunoRepository.save(
+                Aluno.builder()
+                        .email(registerAlunoDto.getEmail())
+                        .name(registerAlunoDto.getEmail())
+                        .password(registerAlunoDto.getEmail())
+                        .build()
+        );
+
         // Salve isso no banco usando o repositorio
     }
 
