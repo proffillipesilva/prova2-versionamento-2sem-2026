@@ -41,7 +41,7 @@ public class AlunoServiceImpl implements AlunoService {
 
     @Override
     public ResponseAlunoDto loginAluno(LoginAlunoDto loginAlunoDto) {
-        Aluno aluno = alunoRepository.encontrarPorEmailId(loginAlunoDto.getEmail(), loginAlunoDto.getPassword()).orElseThrow();
+        Aluno aluno = alunoRepository.findByEmailAndPassword(loginAlunoDto.getEmail(), loginAlunoDto.getPassword()).orElseThrow();
         return ResponseAlunoDto.builder()
                 .email(aluno.getEmail())
                 .name(aluno.getName())

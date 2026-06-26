@@ -8,5 +8,5 @@ import java.util.Optional;
 
 @Repository
 public interface AlunoRepository extends JpaRepository<Aluno, Integer> {
-        Optional<Aluno> encontrarPorEmailId(String email, String password);
+        Optional<Aluno> findByEmailAndPassword(String email, String password);
 }
