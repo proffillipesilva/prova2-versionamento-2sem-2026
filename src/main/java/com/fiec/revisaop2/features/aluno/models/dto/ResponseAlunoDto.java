@@ -6,7 +6,7 @@ import java.util.UUID;
 
 @Data
 public class ResponseAlunoDto {
-    private UUID id;
+    private Integer id;
     private String email;
     private String name;
     private String fcmToken;
