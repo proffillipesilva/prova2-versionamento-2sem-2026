@@ -6,28 +6,22 @@ import com.google.firebase.FirebaseOptions;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import java.io.File;
-import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 
 @Configuration
 public class FirebaseConfig {
 
     @Bean
     public FirebaseApp firebaseApp() throws IOException {
-        FileInputStream serviceAccount =
-                new FileInputStream(System.getenv("HOMEPATH")
-                + File.separator
-                + "Downloads"
-                + File.separator
-                + "chave-firebase-prova.json");
+        InputStream serviceAccount = getClass()
+                .getClassLoader()
+                .getResourceAsStream("versionamento-3b87e-firebase-adminsdk-fbsvc-535f88ce13.json");
 
         FirebaseOptions options = new FirebaseOptions.Builder()
                 .setCredentials(GoogleCredentials.fromStream(serviceAccount))
                 .build();
 
         return FirebaseApp.initializeApp(options);
-
     }
-
 }
